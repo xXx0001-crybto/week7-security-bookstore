@@ -1,0 +1,6 @@
+Name     Version ID              Fix Versions
+-------- ------- --------------- ------------
+requests 2.25.1  PYSEC-2023-74   2.31.0
+requests 2.25.1  PYSEC-2026-1873 2.32.0
+requests 2.25.1  PYSEC-2026-1872 2.32.4
+requests 2.25.1  PYSEC-2026-2275 2.33.0
