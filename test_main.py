@@ -50,3 +50,17 @@ def test_secrets_come_from_environment():
     finally:
         del os.environ["BOOKSTORE_API_KEY"]
         importlib.reload(main)
+
+
+def test_cors_rejects_unknown_origin():
+    r = client.options(
+        "/books",
+        headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"},
+    )
+    assert r.headers.get("access-control-allow-origin") != "https://evil.example"
+    assert r.headers.get("access-control-allow-origin") != "*"
+
+
+def test_cors_allows_configured_origin():
+    r = client.get("/books", headers={"Origin": "http://localhost:8000"})
+    assert r.headers.get("access-control-allow-origin") == "http://localhost:8000"
