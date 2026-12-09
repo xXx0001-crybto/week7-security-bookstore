@@ -36,3 +36,17 @@ def test_search_books_quote_is_literal_text():
     r = client.get("/books", params={"q": "' OR '1'='1"})
     assert r.status_code == 200
     assert r.json() == []
+
+
+def test_secrets_come_from_environment():
+    import importlib
+    import os
+
+    import main
+
+    os.environ["BOOKSTORE_API_KEY"] = "test-key"
+    try:
+        assert importlib.reload(main).API_KEY == "test-key"
+    finally:
+        del os.environ["BOOKSTORE_API_KEY"]
+        importlib.reload(main)
