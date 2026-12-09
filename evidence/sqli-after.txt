@@ -1,0 +1,6 @@
+GET /books?q='Python'
+  -> 200 [{"id": 1, "title": "Python Crash Course", "author": "Eric Matthes"}]
+
+GET /books?q="x' UNION SELECT 1, name, sql FROM sqlite_master --"
+  -> 200 []
+
