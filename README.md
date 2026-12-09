@@ -13,9 +13,22 @@ uvicorn main:app --reload   # http://localhost:8000  (docs at /docs)
 
 ## Scan
 ```bash
-semgrep scan --config auto
+semgrep scan --config auto                       # registry rules
+semgrep scan --config semgrep/ .                 # custom hardcoded-secrets rule
+pip-audit -r requirements.txt                    # known CVEs in dependencies
 ```
-Scan the backend code, `static/index.html`, `requirements.txt`, and config for secrets.
+Before/after results are in `scans/`; the writeup is `writeup.md`.
+
+## Configuration (environment variables)
+See `.env.example`. `BOOKSTORE_API_KEY`, `BOOKSTORE_ADMIN_TOKEN`,
+`BOOKSTORE_ALLOWED_ORIGINS` (comma-separated, default `http://localhost:8000`),
+`OLLAMA_URL`, `OLLAMA_MODEL` (default `llama3.1:8b`).
+
+## Prompt-injection demo
+```bash
+ollama pull llama3.1:8b
+python tools/injection_demo.py   # writes evidence/injection-results.md
+```
 
 ## Endpoints
 - `GET /books?q=...`, `GET /books/{id}`
